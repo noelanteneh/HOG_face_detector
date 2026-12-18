@@ -1,60 +1,81 @@
-# HOG Feature Extraction
+# Face Detection and Recognition System
 
-A small computer vision project demonstrating Histogram of Oriented
-Gradients (HOG), a feature extraction technique commonly used in image
-processing and object detection.
+A Python-based face detection and recognition project developed using OpenCV, SQLite, and Jupyter Notebook.
 
-The project uses an example image from `scikit-image` to convert an RGB
-image to grayscale, extract HOG features, and visualize the gradient
-information.
+## Overview
 
-## What It Does
+This project aims to build a system that can detect faces through a webcam, register people, and recognize registered individuals.
 
--   Loads an example image using `scikit-image`.
--   Converts the image from RGB to grayscale.
--   Extracts Histogram of Oriented Gradients (HOG) features.
--   Displays the original grayscale image alongside its HOG
-    visualization.
+The project is being developed step by step, starting with face detection and database setup.
 
 ## Technologies Used
 
--   Python
--   scikit-image
--   Matplotlib
+- Python
+- OpenCV (opencv-contrib-python)
+- NumPy
+- Pandas
+- Matplotlib
+- SQLite
+- Jupyter Notebook
+
+## Current Features
+
+- Webcam access and image capture.
+- Face detection using OpenCV Haar Cascade.
+- Drawing bounding boxes around detected faces.
+- SQLite database creation for storing registered people's names and IDs.
+
+## Planned Features
+
+- Face registration through webcam capture.
+- Face recognition using LBPH.
+- Identification of unknown faces.
+- Updating existing face registrations.
+- A simple menu for accessing the system's features.
+
+## Project Structure
+
+```text
+face-detector/
+│
+├── Face_Recognition_System.ipynb
+├── face_database.db
+├── dataset/
+├── trainer/
+└── README.md
+```
 
 ## Installation
 
 Install the required libraries:
 
-``` bash
-pip install scikit-image matplotlib
+```bash
+pip install opencv-contrib-python==4.11.0.86
+pip install numpy==1.26.4 pandas matplotlib ipykernel
 ```
 
-## Run the Project
+SQLite is included with Python, so no separate installation is required.
 
-Open the notebook in Jupyter and run the cells.
+## How to Run
 
-The main steps are:
+1. Clone this repository:
 
-1.  Load an example image.
-2.  Convert the image to grayscale.
-3.  Extract HOG features and generate the visualization.
-4.  Display the original image and HOG visualization side by side.
+```bash
+git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+```
 
-## About HOG
+2. Open the project folder.
+3. Start Jupyter Notebook:
 
-Histogram of Oriented Gradients is a feature descriptor that represents
-an image using the distribution of edge directions and gradient
-magnitudes. It can be used by machine learning models for tasks such as
-object and face detection.
+```bash
+jupyter notebook
+```
 
-**Note:** This project demonstrates HOG feature extraction and
-visualization. HOG alone does not detect or recognize faces. A trained
-classifier, such as an SVM, is needed to build a complete HOG-based face
-detection system.
+4. Open `Face_Recognition_System.ipynb`.
+5. Run the notebook cells in order.
+6. Allow webcam access when prompted.
 
-## Author
+## Privacy
 
-Noel Anteneh
+No personal face images or registered names are included in this repository. The database is provided without any registered users. When you run the project, you can register your own face and name, which will be stored locally on your computer.
 
-GitHub: https://github.com/noelanteneh
